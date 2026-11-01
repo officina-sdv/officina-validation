@@ -10,7 +10,6 @@ from pathlib import Path
 
 import zenoh
 
-from . import keys
 from .payload import parse_bool, parse_number
 
 Listener = Callable[[float, str, str], None]
@@ -107,5 +106,3 @@ class XcomBus:
         self._subscriber.undeclare()
         self._session.close()
 
-
-__all__ = ["Trace", "XcomBus", "keys"]

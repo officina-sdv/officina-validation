@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 The Officina SDV Authors
-"""The stage-0 scenarios. Each one returns a ScenarioResult with named checks."""
+"""The validation scenarios. Each one returns a ScenarioResult with named checks."""
 
 import signal
 import statistics
@@ -173,7 +173,6 @@ def speed_signal_loss(ctx: Context) -> ScenarioResult:
     t_drop = time.monotonic()
     ctx.sim.dropped.add(keys.VELOCITY_STATUS)
     time.sleep(2.0)
-    t_end = time.monotonic()
 
     sent = [t for t in ctx.trace.times(keys.VELOCITY_STATUS, "tx") if t <= t_drop + 0.001]
     last_sample = sent[-1]
@@ -206,7 +205,6 @@ def speed_signal_loss(ctx: Context) -> ScenarioResult:
               f"speed {metrics['speed_at_cancel_kph']} -> {metrics['speed_end_kph']} km/h"),
         _acceleration_range_check(ctx),
     ]
-    del t_end
     return ScenarioResult.from_checks("speed_signal_loss", checks, metrics, 0.0)
 
 
