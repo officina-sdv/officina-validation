@@ -14,7 +14,7 @@ CONTROLLER = Path("bazel-bin/src/acc/controller/acc_controller")
 class AccDemo:
     def __init__(self, root: Path, workdir: Path, connect: str) -> None:
         self.root = Path(root).resolve()
-        self.workdir = Path(workdir)
+        self.workdir = Path(workdir).resolve()
         self.connect = connect
         self._processes: dict[str, subprocess.Popen] = {}
         self._logs = []
