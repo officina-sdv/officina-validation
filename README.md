@@ -9,6 +9,24 @@ The end-to-end validation harness for [acc-demo](../acc-demo), an adaptive cruis
 
 The harness plays the vehicle. It runs a headless longitudinal vehicle model on the X-COM bus (Zenoh), drives acc-demo through scenarios, and writes a verdict for each one. Each verdict comes with evidence that can be checked later.
 
+## How it fits together
+
+```mermaid
+flowchart LR
+    runner["runner.py<br/>scenarios, verdicts"]
+    subgraph bus["X-COM bus (Zenoh router, tcp/127.0.0.1:7447)"]
+    end
+    model["vehicle model<br/>50 Hz: clock, speed,<br/>radar distance, engaged"]
+    acc["acc-demo<br/>acc_gateway + acc_controller"]
+    out[("results/<br/>verdict.json, junit.xml,<br/>traces, manifest.sha256")]
+
+    runner --> model
+    runner -->|starts, stops| acc
+    model <-->|inputs / acceleration request, cancel| bus
+    acc <--> bus
+    runner --> out
+```
+
 ## What is in it
 
 | Part | Module | Does |
@@ -105,6 +123,21 @@ uv run python -I -m officina_validation run --connect tcp/127.0.0.1:7447   # use
 Exit status: 0 when every scenario passes, 1 when any fails, 2 when none fails but some are blocked.
 
 The scenarios run in real time, about 75 s in total. Port 7447 must be free unless `--connect` is used.
+
+## Stages with Officina SDV
+
+The harness grows with Officina SDV. Each stage runs the same scenarios in a more complete setting.
+
+| Stage | Where the scenarios run |
+|---|---|
+| 0 (now) | On a workstation, against a locally built acc-demo |
+| 1 | As workflows on an Officina SDV lab, with images from the lab's registry and results in its object store |
+| 2 | Started by a pull request on acc-demo, reported back as a check |
+| 3 | With remote-cached builds and signed images |
+| 4 | Against the hosted X-Verse virtual vehicle, as required checks; a change that removes the freshness watchdog turns the check red |
+| 5 | With traceable evidence from requirement to test to result, signed delivery and dashboards per run |
+
+A simulator that drives acc-demo must publish its inputs at 50 Hz or faster (see the acc-demo README).
 
 ## License
 
