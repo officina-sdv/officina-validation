@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 430" width="860" height="430" role="img" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- SPDX-FileCopyrightText: 2026 The Officina SDV Authors -->
+  <!-- SPDX-License-Identifier: Apache-2.0 -->
+  <title>officina-validation block diagram: the runner drives a vehicle model on the X-COM bus, starts and stops acc-demo as the system under test, and writes verdicts, JUnit XML, traces and sha256 manifests to the results folder</title>
+  <defs><marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6db3"/></marker><marker id="a-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8f5e0f"/></marker><marker id="a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#59626b"/></marker></defs>
+  <rect width="860" height="430" fill="#ffffff"/>
+  <rect x="20" y="70" width="210" height="80" rx="8" fill="#f6f7f8" stroke="#d8dce0" stroke-width="1.5"/>
+  <text x="125.0" y="98" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="600">Runner</text>
+  <text x="125.0" y="117" font-size="13" fill="#59626b" text-anchor="middle">command line,</text>
+  <text x="125.0" y="135" font-size="13" fill="#59626b" text-anchor="middle">one run per scenario</text>
+  <rect x="310" y="70" width="240" height="80" rx="8" fill="#f6f7f8" stroke="#d8dce0" stroke-width="1.5"/>
+  <text x="430.0" y="98" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="600">Vehicle model and simulation</text>
+  <text x="430.0" y="117" font-size="13" fill="#59626b" text-anchor="middle">50 Hz: clock, speed,</text>
+  <text x="430.0" y="135" font-size="13" fill="#59626b" text-anchor="middle">radar distance, engaged</text>
+  <rect x="310" y="230" width="240" height="64" rx="8" fill="#f6f7f8" stroke="#d8dce0" stroke-width="1.5"/>
+  <text x="430.0" y="259" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="600">X-COM bus</text>
+  <text x="430.0" y="278" font-size="13" fill="#59626b" text-anchor="middle">Zenoh router, tcp/127.0.0.1:7447</text>
+  <rect x="630" y="70" width="214" height="224" rx="8" fill="#ffffff" stroke="#d8dce0" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="737" y="96" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="600">acc-demo</text>
+  <text x="737" y="115" font-size="13" fill="#59626b" text-anchor="middle">system under test</text>
+  <rect x="646" y="134" width="182" height="54" rx="8" fill="#f6f7f8" stroke="#d8dce0" stroke-width="1.5"/>
+  <text x="737.0" y="167" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="600">acc_gateway</text>
+  <rect x="646" y="204" width="182" height="54" rx="8" fill="#f6f7f8" stroke="#d8dce0" stroke-width="1.5"/>
+  <text x="737.0" y="237" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="600">acc_controller</text>
+  <path d="M232 110 L308 110" fill="none" stroke="#2f6db3" stroke-width="2" marker-end="url(#a-blue)"/>
+  <text x="270" y="100" font-size="13" fill="#59626b" text-anchor="middle">drives</text>
+  <path d="M430 152 L430 228" fill="none" stroke="#2f6db3" stroke-width="2" marker-end="url(#a-blue)" marker-start="url(#a-blue)"/>
+  <text x="420" y="186" font-size="13" fill="#59626b" text-anchor="end">inputs</text>
+  <text x="440" y="186" font-size="13" fill="#59626b" text-anchor="start">request,</text>
+  <text x="440" y="204" font-size="13" fill="#59626b" text-anchor="start">cancel</text>
+  <path d="M552 262 L628 262" fill="none" stroke="#2f6db3" stroke-width="2" marker-end="url(#a-blue)" marker-start="url(#a-blue)"/>
+  <path d="M125 68 L125 40 L737 40 L737 68" fill="none" stroke="#2f6db3" stroke-width="2" marker-end="url(#a-blue)"/>
+  <text x="430" y="30" font-size="13" fill="#59626b" text-anchor="middle">starts, stops, kills to inject a fault</text>
+  <path d="M125 152 L125 338" fill="none" stroke="#2f6db3" stroke-width="2" marker-end="url(#a-blue)"/>
+  <text x="137" y="250" font-size="13" fill="#59626b" text-anchor="start">writes</text>
+  <rect x="20" y="340" width="530" height="70" rx="8" fill="#f6f7f8" stroke="#d8dce0" stroke-width="1.5"/>
+  <text x="285.0" y="372" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="600">results/&lt;UTC time&gt;/</text>
+  <text x="285.0" y="391" font-size="13" fill="#59626b" text-anchor="middle">verdict.json, junit.xml, bus and vehicle traces, logs, manifest.sha256</text>
+</svg>

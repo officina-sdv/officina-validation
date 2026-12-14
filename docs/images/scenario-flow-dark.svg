@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 380" width="860" height="380" role="img" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- SPDX-FileCopyrightText: 2026 The Officina SDV Authors -->
+  <!-- SPDX-License-Identifier: Apache-2.0 -->
+  <title>Flow of one scenario: the scenario drives the vehicle model and acc-demo on the recorded X-COM bus, named checks on the traces give a pass, fail or blocked verdict, written as JUnit XML and covered by a sha256 manifest</title>
+  <defs><marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7aa7e6"/></marker><marker id="a-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d9a441"/></marker><marker id="a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#a2aab2"/></marker></defs>
+  <rect width="860" height="380" fill="#1e2227"/>
+  <rect x="16" y="62" width="170" height="96" rx="8" fill="#282d34" stroke="#383e46" stroke-width="1.5"/>
+  <text x="101.0" y="98" font-size="14" fill="#dde1e5" text-anchor="middle" font-weight="600">Scenario</text>
+  <text x="101.0" y="117" font-size="13" fill="#a2aab2" text-anchor="middle">start state, driver</text>
+  <text x="101.0" y="135" font-size="13" fill="#a2aab2" text-anchor="middle">pulses, dropped inputs</text>
+  <rect x="216" y="24" width="428" height="150" rx="8" fill="#1e2227" stroke="#383e46" stroke-width="1.5"/>
+  <text x="430" y="48" font-size="14" fill="#dde1e5" text-anchor="middle" font-weight="600">X-COM bus (Zenoh): every message recorded</text>
+  <rect x="230" y="66" width="180" height="92" rx="8" fill="#282d34" stroke="#383e46" stroke-width="1.5"/>
+  <text x="320.0" y="100" font-size="14" fill="#dde1e5" text-anchor="middle" font-weight="600">Vehicle model</text>
+  <text x="320.0" y="119" font-size="13" fill="#a2aab2" text-anchor="middle">50 Hz: clock, speed,</text>
+  <text x="320.0" y="137" font-size="13" fill="#a2aab2" text-anchor="middle">radar, engaged</text>
+  <rect x="450" y="66" width="180" height="92" rx="8" fill="#282d34" stroke="#383e46" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="540.0" y="109" font-size="14" fill="#dde1e5" text-anchor="middle" font-weight="600">acc-demo</text>
+  <text x="540.0" y="128" font-size="13" fill="#a2aab2" text-anchor="middle">system under test</text>
+  <path d="M412 112 L448 112" fill="none" stroke="#7aa7e6" stroke-width="2" marker-end="url(#a-blue)" marker-start="url(#a-blue)"/>
+  <rect x="674" y="62" width="170" height="96" rx="8" fill="#282d34" stroke="#383e46" stroke-width="1.5"/>
+  <text x="759.0" y="98" font-size="14" fill="#dde1e5" text-anchor="middle" font-weight="600">Recorded traces</text>
+  <text x="759.0" y="117" font-size="13" fill="#a2aab2" text-anchor="middle">bus_trace.csv,</text>
+  <text x="759.0" y="135" font-size="13" fill="#a2aab2" text-anchor="middle">vehicle_trace.csv</text>
+  <path d="M188 110 L214 110" fill="none" stroke="#7aa7e6" stroke-width="2" marker-end="url(#a-blue)"/>
+  <path d="M646 110 L672 110" fill="none" stroke="#7aa7e6" stroke-width="2" marker-end="url(#a-blue)"/>
+  <path d="M759 160 L759 212 L108 212 L108 248" fill="none" stroke="#7aa7e6" stroke-width="2" marker-end="url(#a-blue)"/>
+  <rect x="16" y="250" width="185" height="104" rx="8" fill="#282d34" stroke="#383e46" stroke-width="1.5"/>
+  <text x="108.5" y="290" font-size="14" fill="#dde1e5" text-anchor="middle" font-weight="600">Named checks</text>
+  <text x="108.5" y="309" font-size="13" fill="#a2aab2" text-anchor="middle">settle time, reaction</text>
+  <text x="108.5" y="327" font-size="13" fill="#a2aab2" text-anchor="middle">time, request range, ...</text>
+  <rect x="231" y="250" width="185" height="104" rx="8" fill="#282d34" stroke="#383e46" stroke-width="1.5"/>
+  <text x="323" y="280" font-size="14" fill="#dde1e5" text-anchor="middle" font-weight="600">Verdict</text>
+  <rect x="239" y="296" width="48" height="28" rx="14" fill="#1e2227" stroke="#4cb782" stroke-width="1.5"/>
+  <text x="263.0" y="315" font-size="13" fill="#4cb782" text-anchor="middle">pass</text>
+  <rect x="292" y="296" width="44" height="28" rx="14" fill="#1e2227" stroke="#e6767d" stroke-width="1.5"/>
+  <text x="314.0" y="315" font-size="13" fill="#e6767d" text-anchor="middle">fail</text>
+  <rect x="341" y="296" width="66" height="28" rx="14" fill="#1e2227" stroke="#d9a441" stroke-width="1.5"/>
+  <text x="374.0" y="315" font-size="13" fill="#d9a441" text-anchor="middle">blocked</text>
+  <rect x="446" y="250" width="185" height="104" rx="8" fill="#282d34" stroke="#383e46" stroke-width="1.5"/>
+  <text x="538.5" y="281" font-size="14" fill="#dde1e5" text-anchor="middle" font-weight="600">junit.xml</text>
+  <text x="538.5" y="300" font-size="13" fill="#a2aab2" text-anchor="middle">one test case per</text>
+  <text x="538.5" y="318" font-size="13" fill="#a2aab2" text-anchor="middle">scenario; blocked</text>
+  <text x="538.5" y="336" font-size="13" fill="#a2aab2" text-anchor="middle">is reported as skipped</text>
+  <rect x="661" y="250" width="185" height="104" rx="8" fill="#282d34" stroke="#383e46" stroke-width="1.5"/>
+  <text x="753.5" y="290" font-size="14" fill="#dde1e5" text-anchor="middle" font-weight="600">manifest.sha256</text>
+  <text x="753.5" y="309" font-size="13" fill="#a2aab2" text-anchor="middle">sha256 of every file;</text>
+  <text x="753.5" y="327" font-size="13" fill="#a2aab2" text-anchor="middle">sha256sum -c verifies it</text>
+  <path d="M203 302 L229 302" fill="none" stroke="#7aa7e6" stroke-width="2" marker-end="url(#a-blue)"/>
+  <path d="M418 302 L444 302" fill="none" stroke="#7aa7e6" stroke-width="2" marker-end="url(#a-blue)"/>
+  <path d="M633 302 L659 302" fill="none" stroke="#7aa7e6" stroke-width="2" marker-end="url(#a-blue)"/>
+</svg>

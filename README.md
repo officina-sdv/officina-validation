@@ -5,29 +5,43 @@ SPDX-FileCopyrightText: 2026 The Officina SDV Authors
 
 # officina-validation
 
-The end-to-end validation harness for [acc-demo](../acc-demo), an adaptive cruise control built on Eclipse S-CORE.
+officina-validation is the end-to-end validation harness of [Officina SDV](https://github.com/officina-sdv/officina-sdv), the open-source, on-premises software factory for the software-defined vehicle (SDV): it runs [acc-demo](https://github.com/officina-sdv/acc-demo), an adaptive cruise control on Eclipse S-CORE, against a headless vehicle model in simulation (software in the loop) and gives each scenario a pass, fail or blocked verdict with JUnit and sha256 evidence that an OEM or Tier-1 engineer can check later.
+
+[![ci](https://github.com/officina-sdv/officina-validation/actions/workflows/ci.yml/badge.svg)](https://github.com/officina-sdv/officina-validation/actions/workflows/ci.yml)
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/harness-blocks-dark.svg">
+    <img src="docs/images/harness-blocks.svg" alt="Block diagram: the runner drives a vehicle model on the X-COM bus, starts and stops acc-demo as the system under test, and writes verdicts, JUnit XML, traces and sha256 manifests to the results folder" width="860">
+  </picture>
+</p>
 
 The harness plays the vehicle. It runs a headless longitudinal vehicle model on the X-COM bus (Zenoh), drives acc-demo through scenarios, and writes a verdict for each one. Each verdict comes with evidence that can be checked later.
 
-## How it fits together
+## What it shows
 
-```mermaid
-flowchart LR
-    runner["runner.py<br/>scenarios, verdicts"]
-    subgraph bus["X-COM bus (Zenoh router, tcp/127.0.0.1:7447)"]
-    end
-    model["vehicle model<br/>50 Hz: clock, speed,<br/>radar distance, engaged"]
-    acc["acc-demo<br/>acc_gateway + acc_controller"]
-    out[("results/<br/>verdict.json, junit.xml,<br/>traces, manifest.sha256")]
+| Topic | In this repository |
+|---|---|
+| Closed-loop validation without a simulator installation | A headless longitudinal vehicle model that steps at 50 Hz on Zenoh |
+| Scenarios with verdicts | Five cruise-control scenarios; each ends as pass, fail or blocked, decided by named checks |
+| Fault injection | Dropped input signals and killed processes, with the reaction time measured against a 50 ms budget |
+| Evidence that can be checked later | `verdict.json` and JUnit XML per scenario, bus and vehicle traces, and `sha256sum` manifests over every file of the run |
+| Pinned tooling | Python 3.13 through uv, every dependency pinned by hash in `uv.lock` and `requirements.txt` |
 
-    runner --> model
-    runner -->|starts, stops| acc
-    model <-->|inputs / acceleration request, cancel| bus
-    acc <--> bus
-    runner --> out
-```
+## How it works
 
-## What is in it
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/scenario-flow-dark.svg">
+    <img src="docs/images/scenario-flow.svg" alt="Flow of one scenario: the scenario drives the vehicle model and acc-demo on the recorded X-COM bus, named checks on the traces give a pass, fail or blocked verdict, written as JUnit XML and covered by a sha256 manifest" width="860">
+  </picture>
+</p>
+
+*One scenario, from its stimuli to the verdict, the JUnit file and the evidence manifest.*
+
+### Parts
+
+The modules are in [`src/officina_validation`](src/README.md); their unit tests are in [`tests`](tests/README.md).
 
 | Part | Module | Does |
 |---|---|---|
@@ -38,7 +52,7 @@ flowchart LR
 | Verdicts and evidence | `verdict.py`, `evaluation.py` | Pass, fail or blocked from named checks; JUnit XML; sha256 manifests |
 | Runner | `runner.py` | Command line; starts acc-demo for each scenario and writes the results |
 
-## Scenarios
+### Scenarios
 
 | Scenario | Proves | Main checks |
 |---|---|---|
@@ -56,7 +70,7 @@ In these scenarios the harness also plays the driver and the vehicle control uni
 
 A scenario is **blocked**, with the reason, when it cannot run: acc-demo is missing or not built, the bus cannot be opened, or acc-demo does not come up.
 
-## Results
+### Results
 
 ```
 results/<UTC time>/
@@ -79,7 +93,9 @@ The manifests use the `sha256sum` format:
 cd results/<UTC time> && sha256sum -c manifest.sha256
 ```
 
-## Set up
+## Run it
+
+### Set up
 
 Prerequisites: [uv](https://docs.astral.sh/uv/) and GNU make. uv provides Python 3.13 and installs the locked dependencies (`eclipse-zenoh` 1.10.1, `pytest`). `uv.lock` pins every artefact by hash.
 
@@ -95,7 +111,7 @@ python3.13 -m venv .venv
 .venv/bin/pip install --no-deps -e .
 ```
 
-## Test
+### Test
 
 ```bash
 make test
@@ -103,9 +119,9 @@ make test
 
 The unit tests cover the vehicle model, the verdict rules, the JUnit and manifest output, the payload codec and the trace evaluation used by the checks.
 
-## Run
+### Run the scenarios
 
-Build acc-demo first (see its README), then run the scenarios against it:
+Build [acc-demo](https://github.com/officina-sdv/acc-demo) first (see its README), then run the scenarios against it:
 
 ```bash
 make acc-demo ACC_DEMO=../acc-demo     # bazelisk build //src/... in the acc-demo checkout
@@ -124,20 +140,26 @@ Exit status: 0 when every scenario passes, 1 when any fails, 2 when none fails b
 
 The scenarios run in real time, about 75 s in total. Port 7447 must be free unless `--connect` is used.
 
-## Stages with Officina SDV
+## Project status
+
+Works today: the five scenarios on a workstation against a locally built acc-demo, and the unit tests, which also run in the `ci` workflow with a licensing check and a dependency and secret scan. The scenarios themselves do not run in that workflow; they are run by hand against an acc-demo build.
 
 The harness grows with Officina SDV. Each stage runs the same scenarios in a more complete setting.
 
 | Stage | Where the scenarios run |
 |---|---|
 | 0 (now) | On a workstation, against a locally built acc-demo |
-| 1 | As workflows on an Officina SDV lab, with images from the lab's registry and results in its object store |
-| 2 | Started by a pull request on acc-demo, reported back as a check |
-| 3 | With remote-cached builds and signed images |
-| 4 | Against the hosted X-Verse virtual vehicle, as required checks; a change that removes the freshness watchdog turns the check red |
-| 5 | With traceable evidence from requirement to test to result, signed delivery and dashboards per run |
+| 1 (planned) | As workflows on an Officina SDV lab, with images from the lab's registry and results in its object store |
+| 2 (planned) | Started by a pull request on acc-demo, reported back as a check |
+| 3 (planned) | With remote-cached builds and signed images |
+| 4 (planned) | Against the hosted X-Verse virtual vehicle, as required checks; a change that removes the freshness watchdog turns the check red |
+| 5 (planned) | With traceable evidence from requirement to test to result, signed delivery and dashboards per run |
 
 A simulator that drives acc-demo must publish its inputs at 50 Hz or faster (see the acc-demo README).
+
+## How it relates to Officina SDV
+
+officina-validation and its system under test, [acc-demo](https://github.com/officina-sdv/acc-demo), are the sample workload of [Officina SDV](https://github.com/officina-sdv/officina-sdv) and its validation. The stages above say what runs today and what is planned. The product is at [github.com/officina-sdv/officina-sdv](https://github.com/officina-sdv/officina-sdv) and its website at [officina-sdv.github.io](https://officina-sdv.github.io).
 
 ## License
 
